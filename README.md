@@ -2,9 +2,11 @@
 <h1 align="center">YouTube+</h1>
 <p align="center">Personalizá YouTube a tu manera. Una extensión independiente, con una sola base de código para Firefox y Chromium.</p>
 
+![Funciones de YouTube+: ajustes, apariencia y SponsorBlock](assets/overview.png)
+
 ## Descarga
 
-[**YouTube+ 2.2.1 — ZIP multinavegador**](https://github.com/SlowBytes28/YouTube-Plus/raw/refs/heads/main/releases/YouTube-Plus-2.2.1-Multinavegador-TEST.zip)
+[**YouTube+ 2.2.1 — ZIP multinavegador**](https://github.com/SlowBytes28/YouTube-Plus/releases/download/v2.2.1/YouTube-Plus-2.2.1-Multinavegador-TEST.zip)
 
 Versión de prueba. Opera: interfaz, persistencia de ajustes, logos, panel y barra compacta comprobados por el usuario. Firefox: funcionamiento general comprobado en versiones anteriores. Chrome, Brave y Edge: compatibilidad objetivo, aún no verificados individualmente. Las funciones del reproductor dependen de la interfaz y disponibilidad de YouTube.
 
@@ -17,6 +19,10 @@ Versión de prueba. Opera: interfaz, persistencia de ajustes, logos, panel y bar
 - Intenta aplicar la región de contenido Estados Unidos desde el menú nativo de YouTube.
 - SponsorBlock: marcas por categoría, omisión manual por defecto, salto automático opcional.
 - Preferencias guardadas localmente, sin telemetría propia. Sin descargador de vídeo ni acceso a funciones de pago.
+
+### Estilos de logo
+
+![Cinco presets de logo para tema claro y oscuro](assets/logo-presets.png)
 
 ## Instalación
 
@@ -33,6 +39,8 @@ Después recargá YouTube. Para actualizar y conservar ajustes en Chromium, extr
 ## Código y privacidad
 
 La carpeta [extension/](extension/) es el código que contiene el ZIP. No requiere compilación. SponsorBlock consulta su API mediante un prefijo de cuatro caracteres del hash SHA-256 del identificador del vídeo, y comprueba la coincidencia localmente. La consulta requiere autorización en el navegador; el servidor recibe IP y prefijo. No se envían datos de cuenta ni el identificador completo.
+
+[Política de privacidad](PRIVACY.md).
 
 ## Créditos
 
