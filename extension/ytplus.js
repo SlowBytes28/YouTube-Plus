@@ -1,0 +1,10 @@
+// A single vector lockup per preset, limited strictly to the header's actual logo anchor.
+(()=>{
+ const old=new WeakMap();let active=null;
+ function restore(host){host.querySelector(':scope > .ytplus-brand-custom')?.remove();for(const k of ['data-ytp-header-logo','data-ytp-brand-mode','data-ytp-brand-custom'])host.removeAttribute(k);const v=old.get(host);if(v){host.style.width=v.width;host.style.minWidth=v.minWidth;old.delete(host)}}
+ function mark(svg){for(const x of svg?.querySelectorAll('path,rect,polygon,stop')||[]){if(x.hasAttribute('data-ytp-logo-accent'))continue;const color=x.tagName.toLowerCase()==='stop'?getComputedStyle(x).stopColor:getComputedStyle(x).fill;const m=color?.match(/rgba?\((\d+)[, ]+\s*(\d+)[, ]+\s*(\d+)/i);if(m&&+m[1]>180&&+m[2]<95&&+m[3]<125)x.setAttribute('data-ytp-logo-accent','')}}
+ function run(){const host=document.querySelector('ytd-masthead ytd-topbar-logo-renderer a#logo,ytd-masthead a#logo,ytd-topbar-logo-renderer a#logo');if(active&&active!==host)restore(active);active=host;if(!host)return;const native=host.querySelector('svg:not(.ytp-vector-brand)');mark(native);const preset=document.documentElement.getAttribute('data-ytp-logo-preset')||'original';if(preset==='original'||!YTP_BRAND.DATA[preset]){restore(host);return}
+  let node=host.querySelector(':scope > .ytplus-brand-custom');if(node&&host.getAttribute('data-ytp-brand-custom')===preset)return;node?.remove();if(!old.has(host))old.set(host,{width:host.style.width,minWidth:host.style.minWidth});host.style.width='auto';host.style.minWidth='0';host.setAttribute('data-ytp-header-logo','');host.setAttribute('data-ytp-brand-mode','replace');host.setAttribute('data-ytp-brand-custom',preset);node=document.createElement('span');node.className='ytplus-brand-custom';node.setAttribute('aria-hidden','true');node.append(YTP_BRAND.create(preset));host.append(node);
+ }
+ let pending=false;new MutationObserver(()=>{if(pending)return;pending=true;setTimeout(()=>{pending=false;run()},180)}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('ytplus-preferences',run);run();
+})();

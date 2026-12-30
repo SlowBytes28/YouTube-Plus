@@ -1,0 +1,7 @@
+.ytplus-captura { display: inline-flex !important; align-items: center; justify-content: center; opacity: .9; }
+.ytplus-captura:hover { opacity: 1; }
+.ytplus-aviso {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 70;
+  padding: 6px 12px; border-radius: 6px; background: rgba(0, 0, 0, .75); color: #fff;
+  font: 500 13px/1.2 Roboto, Arial, sans-serif; pointer-events: none;
+}

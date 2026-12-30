@@ -1,2 +1,41 @@
-# YouTube-Plus
-Extensión independiente para personalizar la interfaz y reproducción de YouTube en Firefox y navegadores Chromium.
+<p align="center"><img src="extension/icon128.png" width="82" alt="YouTube+"></p>
+<h1 align="center">YouTube+</h1>
+<p align="center">Personalizá YouTube a tu manera. Una extensión independiente, con una sola base de código para Firefox y Chromium.</p>
+
+## Descarga
+
+[**YouTube+ 2.2.1 — ZIP multinavegador**](https://github.com/SlowBytes28/YouTube-Plus/raw/refs/heads/main/releases/YouTube-Plus-2.2.1-Multinavegador-TEST.zip)
+
+Versión de prueba. Opera: interfaz, persistencia de ajustes, logos, panel y barra compacta comprobados por el usuario. Firefox: funcionamiento general comprobado en versiones anteriores. Chrome, Brave y Edge: compatibilidad objetivo, aún no verificados individualmente. Las funciones del reproductor dependen de la interfaz y disponibilidad de YouTube.
+
+## Qué incluye
+
+- Barra lateral configurable, accesos a biblioteca, suscripciones nativas y Ajustes de YouTube+ en ambas guías.
+- Panel integrado con categorías, búsqueda y selector de color, adaptado a tema claro y oscuro.
+- Logo configurable, color fijo de progreso y arcoíris temporal con velocidad ajustable.
+- Preferencias por vídeo: 1080p si está disponible, audio original, subtítulos, reproducción automática, iluminación ambiental, mejora de voz y volumen estable apagados por defecto.
+- Intenta aplicar la región de contenido Estados Unidos desde el menú nativo de YouTube.
+- SponsorBlock: marcas por categoría, omisión manual por defecto, salto automático opcional.
+- Preferencias guardadas localmente, sin telemetría propia. Sin descargador de vídeo ni acceso a funciones de pago.
+
+## Instalación
+
+| Navegador | Instrucciones |
+| --- | --- |
+| Firefox (128+) | Abrí `about:debugging#/runtime/this-firefox` → Cargar complemento temporario → seleccioná el ZIP. Para instalar permanentemente, se requiere una versión firmada por Mozilla. |
+| Chrome (111+) | Extraé el ZIP → `chrome://extensions` → Modo desarrollador → Cargar descomprimida → carpeta con `manifest.json`. |
+| Brave | Mismo procedimiento en `brave://extensions`. |
+| Opera / Opera GX | Mismo procedimiento en `opera://extensions`. |
+| Edge | Mismo procedimiento en `edge://extensions`. |
+
+Después recargá YouTube. Para actualizar y conservar ajustes en Chromium, extraé la versión nueva sobre la misma carpeta y pulsá Recargar en la extensión. No instales dos versiones a la vez.
+
+## Código y privacidad
+
+La carpeta [extension/](extension/) es el código que contiene el ZIP. No requiere compilación. SponsorBlock consulta su API mediante un prefijo de cuatro caracteres del hash SHA-256 del identificador del vídeo, y comprueba la coincidencia localmente. La consulta requiere autorización en el navegador; el servidor recibe IP y prefijo. No se envían datos de cuenta ni el identificador completo.
+
+## Créditos
+
+Proyecto independiente de SlowBytes28. No afiliado a Google, YouTube ni SponsorBlock. Los logotipos y las marcas de terceros conservan sus respectivos derechos; [créditos de logos](extension/CREDITOS-LOGOS.txt). El estilo Premium es decorativo y no concede ninguna suscripción. La integración de SponsorBlock utiliza su [API pública y datos bajo CC BY-NC-SA 4.0](https://github.com/ajayyy/SponsorBlock/wiki/Database-and-API-License), únicamente para uso no comercial. No incorpora el código de SponsorBlock.
+
+La publicación no concede una licencia de redistribución para el código original ni para marcas de terceros. 

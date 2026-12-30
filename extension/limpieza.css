@@ -1,0 +1,79 @@
+/* Cada grupo se controla de forma independiente. Nunca ocultar avisos de seguridad. */
+:root[data-ytp-anuncios] :is(#masthead-ad,ytd-ad-slot-renderer,ytd-page-top-ad-layout-renderer,ytd-in-feed-ad-layout-renderer,ytd-promoted-sparkles-web-renderer,ytd-promoted-video-renderer,ytd-display-ad-renderer,ytd-search-pyv-renderer,#player-ads,ytd-player-legacy-desktop-watch-ads-renderer,ytd-companion-slot-renderer,ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],.ytp-ad-overlay-container,.ytp-ad-image-overlay),
+:root[data-ytp-anuncios] :is(ytd-rich-item-renderer,ytd-rich-section-renderer):has(ytd-ad-slot-renderer,ytd-page-top-ad-layout-renderer) {display:none!important}
+:root[data-ytp-promos] :is(ytd-banner-promo-renderer,ytd-statement-banner-renderer,ytd-primetime-promo-renderer,ytd-brand-video-singleton-renderer,ytd-brand-video-shelf-renderer,ytd-mealbar-promo-renderer,yt-mealbar-promo-renderer),
+:root[data-ytp-promos] ytd-rich-section-renderer:has(ytd-statement-banner-renderer,ytd-banner-promo-renderer,ytd-primetime-promo-renderer,ytd-brand-video-singleton-renderer,a[href^="/premium"]) {display:none!important}
+:root[data-ytp-juegos] :is(ytd-rich-section-renderer,ytd-rich-item-renderer,ytd-rich-shelf-renderer):has(a[href^="/playables"],ytd-mini-game-card-view-model) {display:none!important}
+:root[data-ytp-activo] :is(ytd-guide-renderer,ytd-mini-guide-renderer) :is([data-ytp-hidden],[data-ytp-empty]){display:none!important}
+:root[data-ytp-activo]:not([data-ytp-pie]) ytd-guide-renderer #footer{display:none!important}
+
+:root[data-ytp-cine] .ytp-size-button{display:none!important}
+:root[data-ytp-ambiente]:not([data-ytp-ambient-manual]) :is(#cinematics,#cinematics-container,#cinematics-full-bleed-container){display:none!important}
+:root[data-ytp-anuncios] #movie_player:is(.ad-showing,.ad-interrupting) .html5-video-container{opacity:0!important}
+:root[data-ytp-previews] :is(ytd-video-preview,#video-preview,animated-thumbnail-overlay-view-model,.ytAnimatedThumbnailOverlayViewModelHost,ytd-moving-thumbnail-renderer){display:none!important}
+:root:not([data-ytp-captura]) .ytplus-captura{display:none!important}
+:root:not([data-ytp-logo]) .ytplus-plus{display:none!important}
+:root[data-ytp-activo] [data-ytp-menu-hidden]{display:none!important}
+/* Los marcadores son exclusivos de la extensión, incluso en diseños de guía nuevos. */
+:root[data-ytp-activo] [data-ytp-hidden],:root[data-ytp-activo] [data-ytp-empty]{display:none!important}
+/* Respaldo antes del montaje JS: la etiqueta y la URL de Shorts son estables. */
+:root[data-ytp-activo]:not([data-ytp-shorts]) :is(ytd-guide-entry-renderer,ytd-mini-guide-entry-renderer,yt-guide-entry-view-model,yt-guide-entry-renderer,yt-mini-guide-entry-renderer):has(a[href^="/shorts"],a[href^="/feed/shorts"],a[title="Shorts"],a[aria-label="Shorts"]){display:none!important}
+
+[data-ytp-accesos]{display:flex;flex-direction:column;box-sizing:border-box;color:var(--yt-spec-text-primary,inherit);font:400 14px Roboto,Arial,sans-serif;margin:2px 0 4px;padding:0 12px}
+[data-ytp-accesos] a{display:flex;align-items:center;box-sizing:border-box;text-decoration:none;color:inherit;height:40px;gap:24px;padding:0 12px;border-radius:10px;white-space:nowrap;overflow:hidden}
+[data-ytp-accesos] a:hover{background:var(--yt-spec-badge-chip-background,rgba(128,128,128,.15))}[data-ytp-accesos] svg{width:24px;height:24px;flex:0 0 24px}[data-ytp-accesos] span{overflow:hidden;text-overflow:ellipsis}
+:root:not([data-ytp-accesosdirectos]) [data-ytp-accesos]{display:none!important}
+/* El tema de YouTube puede diferir del tema de Firefox. */
+:root {--ytp-fallback-ink:#0f0f0f;--ytp-fallback-hover:#f2f2f2}
+:root[dark],:root[theme="dark"] {--ytp-fallback-ink:#f1f1f1;--ytp-fallback-hover:#272727}
+[data-ytp-accesos]{padding:0!important;margin:0!important;color:var(--ytp-ink,var(--yt-spec-text-primary,var(--ytp-fallback-ink)))!important}
+[data-ytp-accesos] a{height:var(--ytp-row,40px);gap:var(--ytp-gap,24px);padding-inline-start:var(--ytp-pad,12px);padding-inline-end:12px;color:inherit!important;text-decoration:none!important}
+[data-ytp-accesos] a:hover{background:var(--yt-spec-badge-chip-background,var(--ytp-fallback-hover))}
+[data-ytp-accesos] svg{width:var(--ytp-icon,24px);height:var(--ytp-icon,24px);flex:0 0 var(--ytp-icon,24px);color:inherit!important}
+[data-ytp-accesos] path{stroke:currentColor!important}
+.ytp-ytplus-sponsor-strip{position:absolute;inset-inline:0;bottom:0;height:4px;z-index:2;pointer-events:none}.ytp-ytplus-sponsor-strip i{position:absolute;height:100%;top:0;border-radius:1px;pointer-events:none;opacity:.92}
+.ytp-ytplus-sponsor-button{position:absolute;right:12px;bottom:70px;z-index:85;border-radius:8px;padding:8px 12px;border:1px solid #ffffff33;background:#161616ed;color:white;font:500 13px Roboto,Arial,sans-serif;cursor:pointer}.ytp-ytplus-sponsor-button:hover{background:#303030}.ytp-ytplus-sponsor-button[hidden]{display:none!important}
+/* Rainbow: transición continua, nunca estroboscópica; no afecta a marcas SponsorBlock. */
+@keyframes ytpRainbowFade{0%,100%{background-color:#ff345b}16.666%{background-color:#ff9e37}33.333%{background-color:#f6d94d}50%{background-color:#33d46d}66.666%{background-color:#28b2ff}83.333%{background-color:#b46bff}}
+:root[data-ytp-rainbow] .ytp-play-progress,:root[data-ytp-rainbow] .ytp-scrubber-button{background-image:none!important;animation:ytpRainbowFade var(--ytp-rainbow-duration,12s) linear infinite!important}
+@media(prefers-reduced-motion:reduce){:root[data-ytp-rainbow] .ytp-play-progress,:root[data-ytp-rainbow] .ytp-scrubber-button{animation:none!important;background-color:#b46bff!important}}
+:root[data-ytp-colorbarra]:not([data-ytp-rainbow]) .ytp-play-progress,:root[data-ytp-colorbarra]:not([data-ytp-rainbow]) .ytp-scrubber-button{animation:none!important;background-image:none!important;background-color:var(--ytp-progress-color,#ff0033)!important}
+:root[data-ytp-colorlogo]:not([data-ytp-rainbow][data-ytp-rainbowlogo]) :is(ytd-topbar-logo-renderer,#logo) svg :is(path,rect,polygon)[data-ytp-logo-accent],:root[data-ytp-colorlogo]:not([data-ytp-rainbow][data-ytp-rainbowlogo]) :is(ytd-topbar-logo-renderer,#logo) svg :is(path,rect,polygon):is([fill="#ff0033" i],[fill="#ff0000" i],[fill="#f00" i]){fill:var(--ytp-logo-color,#ff0033)!important}
+:root[data-ytp-colorlogo]:not([data-ytp-rainbow][data-ytp-rainbowlogo]) :is(ytd-topbar-logo-renderer,#logo) svg stop[data-ytp-logo-accent]{stop-color:var(--ytp-logo-color,#ff0033)!important}
+[data-ytp-header-logo][data-ytp-brand-mode="replace"] > :not(.ytplus-brand-custom){display:none!important}
+.ytplus-brand-custom{display:inline-flex!important;gap:5px;align-items:center;white-space:nowrap;height:26px;line-height:1;flex-shrink:0;color:var(--yt-spec-text-primary,var(--ytp-fallback-ink,#0f0f0f))!important}
+.ytplus-brand-symbol{width:28px!important;height:20px!important;flex:0 0 28px}
+.ytplus-brand-accent{fill:#ff0033}
+:root[data-ytp-colorlogo]:not([data-ytp-rainbow][data-ytp-rainbowlogo]) .ytplus-brand-accent{fill:var(--ytp-logo-color,#ff0033)!important}
+.ytplus-brand-label{font:800 20px/1 'Roboto Condensed','Arial Narrow',Roboto,Arial,sans-serif;letter-spacing:-1.1px;color:inherit!important}
+:root[dark] .ytplus-brand-custom,:root[theme="dark"] .ytplus-brand-custom{color:var(--yt-spec-text-primary,#f1f1f1)!important}
+
+@keyframes ytpRainbowLogoFade{0%,100%{fill:#ff345b;stop-color:#ff345b}16.666%{fill:#ff9e37;stop-color:#ff9e37}33.333%{fill:#f6d94d;stop-color:#f6d94d}50%{fill:#33d46d;stop-color:#33d46d}66.666%{fill:#28b2ff;stop-color:#28b2ff}83.333%{fill:#b46bff;stop-color:#b46bff}}
+:root[data-ytp-rainbow][data-ytp-rainbowlogo] .ytplus-brand-accent,:root[data-ytp-rainbow][data-ytp-rainbowlogo] :is(ytd-topbar-logo-renderer,#logo) svg [data-ytp-logo-accent],:root[data-ytp-rainbow][data-ytp-rainbowlogo] :is(ytd-topbar-logo-renderer,#logo) svg :is(path,rect,polygon):is([fill="#ff0033" i],[fill="#ff0000" i],[fill="#f00" i]){animation:ytpRainbowLogoFade var(--ytp-rainbow-duration,12s) linear infinite!important}
+@media(prefers-reduced-motion:reduce){:root[data-ytp-rainbow][data-ytp-rainbowlogo] :is(.ytplus-brand-accent,[data-ytp-logo-accent]){animation:none!important;fill:#b46bff!important;stop-color:#b46bff!important}}
+
+[data-ytp-header-logo][data-ytp-brand-mode="append"] .ytplus-brand-custom{margin-inline-start:5px;display:inline-flex!important;vertical-align:middle}
+[data-ytp-header-logo] .ytplus-brand-badge{width:18px!important;height:18px!important;flex:0 0 18px;color:inherit!important}
+[data-ytp-header-logo] .ytplus-brand-yt{width:26px!important;height:22px!important;flex:0 0 26px}
+[data-ytp-header-logo] .ytplus-brand-premium{width:82px!important;height:21px!important;flex:0 0 82px}
+#ytp-settings-entry{width:calc(100% - 0px);height:40px;display:flex;align-items:center;gap:24px;margin:2px 0;border:0;border-radius:10px;padding:0 12px;background:transparent;color:var(--yt-spec-text-primary,var(--ytp-fallback-ink,#0f0f0f));font:400 14px Roboto,Arial,sans-serif;cursor:pointer;text-align:left;box-sizing:border-box}#ytp-settings-entry svg{width:24px;height:24px;flex:0 0 24px}#ytp-settings-entry:hover{background:var(--yt-spec-badge-chip-background,var(--ytp-fallback-hover))}
+#ytp-settings-overlay{position:fixed;inset:0;z-index:2147483000;background:#0008;display:grid;place-items:center;padding:18px;box-sizing:border-box}#ytp-settings-overlay .ytp-settings-panel{width:min(470px,100%);height:min(760px,90vh);background:var(--yt-spec-base-background,#fff);color:var(--yt-spec-text-primary,#222);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 50px #0005}#ytp-settings-overlay .ytp-settings-header{display:flex;align-items:center;padding:11px 12px;gap:8px;font:14px Roboto,Arial,sans-serif;justify-content:flex-end;flex:none}#ytp-settings-overlay strong{margin-right:auto}#ytp-settings-overlay button{border:1px solid #aaa5;background:transparent;color:inherit;cursor:pointer;border-radius:8px;padding:6px 8px}#ytp-settings-overlay iframe{width:100%;min-height:0;flex:1;border:0;background:var(--yt-spec-base-background,#fff)}:root[dark] #ytp-settings-overlay .ytp-settings-panel{background:var(--yt-spec-base-background,#121212);color:var(--yt-spec-text-primary,#eee)}
+/* Cada preset es una única pieza (sin flex gap, sin texto de fuente del sistema). */
+[data-ytp-header-logo][data-ytp-brand-mode="replace"] > :not(.ytplus-brand-custom){display:none!important}
+[data-ytp-header-logo] .ytplus-brand-custom{display:inline-flex!important;align-items:center;gap:0!important;margin:0!important;padding:0!important;white-space:nowrap;flex:none;height:24px;color:var(--yt-spec-text-primary,var(--ytp-fallback-ink,#0f0f0f))!important}
+[data-ytp-header-logo] .ytp-vector-brand{display:block!important;width:auto!important;height:20px!important;flex:none;overflow:visible}
+:root[dark] [data-ytp-header-logo] .ytplus-brand-custom{color:var(--yt-spec-text-primary,#f1f1f1)!important}
+
+:root[data-ytp-panel-open],:root[data-ytp-panel-open] body{overflow:hidden!important;overscroll-behavior:none!important;scrollbar-gutter:stable}
+:root[data-ytp-panel-open] :is(ytd-app,ytd-page-manager,#content){overscroll-behavior:none!important}
+#ytp-settings-overlay,#ytp-settings-overlay iframe{overscroll-behavior:contain}
+#ytp-settings-mini-entry{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;height:72px;padding:10px 2px;border:0;border-radius:8px;background:transparent;color:var(--yt-spec-text-primary,var(--ytp-fallback-ink,#0f0f0f));font:400 10px Roboto,Arial,sans-serif;cursor:pointer;box-sizing:border-box}#ytp-settings-mini-entry svg{width:24px;height:24px;flex:none}#ytp-settings-mini-entry:hover{background:var(--yt-spec-badge-chip-background,var(--ytp-fallback-hover))}
+
+/* La guía compacta conserva las filas nativas y permite acceder a toda la biblioteca. */
+[data-ytp-mini-accesos]{display:flex;flex-direction:column;width:100%;min-width:0;box-sizing:border-box;color:var(--yt-spec-text-primary,var(--ytp-fallback-ink))}
+[data-ytp-mini-accesos] a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:6px 2px;box-sizing:border-box;color:inherit!important;text-decoration:none!important;border-radius:8px;font:400 10px Roboto,Arial,sans-serif;text-align:center}
+[data-ytp-mini-accesos] a:hover{background:var(--yt-spec-badge-chip-background,var(--ytp-fallback-hover))}
+[data-ytp-mini-accesos] svg{width:24px;height:24px;flex:none}
+[data-ytp-mini-accesos] span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root:not([data-ytp-accesosdirectos]) [data-ytp-mini-accesos]{display:none!important}
+:root[data-ytp-activo] :is(ytd-mini-guide-renderer,yt-mini-guide-renderer){max-height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin}

@@ -1,0 +1,33 @@
+YouTube+ 2.2.1 — versión de prueba multinavegador
+================================================
+Compatibilidad objetivo Firefox 128+ y Chromium 111+ (Chrome, Brave, Opera, Edge). No firmado por Mozilla ni publicado en tiendas.
+Instalación temporal: about:debugging#/runtime/this-firefox → Cargar complemento temporario → seleccionar este ZIP o extraerlo y seleccionar manifest.json. Recargar YouTube. Para permanencia en Firefox normal se requiere firma de Mozilla.
+
+NOVEDADES
+- Menú compacto por categorías, búsqueda, selector de color integrado (paleta, HEX y controles HSL), vista previa y guardado local.
+- Acceso a Ajustes de YouTube+ en la barra lateral, con símbolo de laboratorio; muestra panel sobre YouTube. Si el navegador bloquea la incrustación, usar «Abrir pestaña» en el encabezado del panel o el menú de extensiones.
+- Selección de categorías de la guía, accesos de biblioteca y menú nativo de Suscripciones, con iconos y contraste adaptados al tema claro/oscuro.
+- Logos: original, Plus, YT, símbolo + y Premium decorativo, sin alterar la suscripción. El cambio se limita exclusivamente al enlace del logo de cabecera; los otros iconos no se modifican. Preset, texto y color se guardan.
+- Color fijo de progreso guardado. Arcoíris y velocidad temporales por documento, persistentes al navegar entre vídeos en la misma pestaña y reiniciadas al recargar/cerrar. Fade de cada color entre 0,01 y 30 s, con reducción de movimiento respetada. En el mínimo el cambio es muy rápido, no recomendado para personas sensibles a destellos. El logo puede seguir el efecto con el mismo ritmo, sin afectar el texto.
+- Región de contenido Estados Unidos: intenta escogerla en el menú nativo «Ubicación», una vez al cargar y únicamente si reconoce la opción exacta. No modifica IP, país de cuenta ni pagos. Si YouTube cambia el diseño o el usuario interrumpe el proceso, no selecciona una opción desconocida. Verificar con el menú de perfil.
+- Preferencias por vídeo: 1080p si está disponible, pista original, título/miniatura original, reproducción automática, subtítulos, ambient mode, mejora de voz y volumen estable apagados. Los controles nativos siguen accesibles. Algunas preferencias dependen de la API interna de YouTube.
+- SponsorBlock: todas las categorías activas, marcas de colores, botón manual por defecto, auto-salto opcional y deshacer. Al activarlo por primera vez se requiere permiso de Firefox; si falta, entra al submenú SponsorBlock y pulsa «Autorizar consulta». Consulta un prefijo de cuatro caracteres del hash SHA-256 del identificador de vídeo mediante API pública y filtra localmente; no envía votos, datos de cuenta ni IDs completos. El servidor puede conocer IP/prefijo. Datos CC BY-NC-SA 4.0 (uso no comercial) https://github.com/ajayyy/SponsorBlock/wiki/Database-and-API-License. Es una integración independiente, no incluye código de SponsorBlock ni uBlock. No incluye descargas de vídeo.
+- Preferencias guardadas localmente; no añade telemetría. No se ha publicado.
+
+PRUEBAS: integridad del ZIP, manifiesto y referencias, sintaxis JS, comprobaciones simuladas del selector de ubicación, presets, color/rango, SponsorBlock y lógica de barra. Falta comprobar el comportamiento real de la interfaz en tu Firefox. Si algo no aparece o no funciona, conserva este ZIP y envía una captura de la zona y el error exacto.
+
+2.1.3: cinco presets definitivos aprobados visualmente (original, YouTube+, YT, símbolo + y Premium). Utilizan contornos vectoriales de referencia 2024, una sola pieza, sin fuente genérica ni botón añadido. Se eliminaron X y el duplicado YouTube. Créditos y marcas en CREDITOS-LOGOS.txt.
+
+2.1.4: el panel bloquea el desplazamiento y la interacción de la página de fondo hasta cerrarlo, y añade el acceso de Ajustes en la barra compacta. Conserva el diseño de logos ya aprobado.
+
+Pulido 2.1.4: categorías con iconos, interruptores compactos, contraste y espaciado. El acceso minimizado es un icono con tooltip.
+
+2.2.0 multiplataforma (un mismo ZIP)
+Firefox: cargar el ZIP directamente en about:debugging#/runtime/this-firefox.
+Chrome: extraer el ZIP, abrir chrome://extensions, activar Modo desarrollador → Cargar descomprimida y seleccionar la carpeta que contiene manifest.json.
+Brave: brave://extensions, Modo desarrollador → Cargar descomprimida.
+Opera: opera://extensions (o Ctrl+Shift+E), Modo desarrollador → Cargar extensión descomprimida.
+Edge: edge://extensions, Modo desarrollador → Cargar desempaquetada.
+Las preferencias se guardan por navegador. Firefox utiliza su script de fondo; Chromium utiliza el service worker del mismo archivo. La API de mensajes usa callback común compatible. No se requiere ninguna extensión adicional. Se validaron manifiesto y mensajería compatibles. El entorno restringido no permitió iniciar Chrome for Testing; Opera 2.2.0 comprobado por el usuario: instalación, logos, color, persistencia y bloqueo del fondo. Falta probar Chrome, Brave y Edge.
+
+2.2.1: conserva las filas nativas al contraer la guía; elimina el ajuste antiguo que las ocultaba y añade accesos de biblioteca compactos cuando no existen de forma nativa. Las categorías conservan sus preferencias y no se duplican.

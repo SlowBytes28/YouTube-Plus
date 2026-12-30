@@ -1,0 +1,135 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube+",
+  "version": "2.2.1",
+  "description": "Personaliza YouTube: categorías de la barra lateral, apariencia y reproducción.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "youtube.css",
+        "limpieza.css"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "ajustes.js",
+        "config-content.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "sin-anuncios.js",
+        "miniaturas-originales.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "modulos/captura.js",
+        "modulos/barra.js",
+        "modulos/anuncios.js",
+        "modulos/menus.js",
+        "modulos/titulos.js",
+        "modulos/miniatura-respaldo.js",
+        "modulos/sponsorblock.js",
+        "modulos/region.js",
+        "modulos/panel.js",
+        "youtube.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "modulos/canales.js",
+        "reproductor.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "logo-presets.js",
+        "ytplus.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-plus@slowbytes28.local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": [
+          "browsingActivity"
+        ]
+      }
+    }
+  },
+  "action": {
+    "default_title": "Ajustes de YouTube+",
+    "default_popup": "ajustes.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "ajustes.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": [
+      "sponsor-background.js"
+    ],
+    "service_worker": "sponsor-background.js"
+  },
+  "optional_host_permissions": [
+    "https://sponsor.ajay.app/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ajustes.html",
+        "ajustes.css",
+        "ajustes.js",
+        "ajustes-ui.js",
+        "icon48.png",
+        "logo-presets.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "minimum_chrome_version": "111",
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ]
+}
