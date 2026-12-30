@@ -6,9 +6,13 @@
 
 ## Descarga
 
+[**Firefox — YouTube+ 2.2.1 firmado por Mozilla (.xpi)**](https://github.com/SlowBytes28/YouTube-Plus/releases/download/v2.2.1/YouTube-Plus-2.2.1-Firefox-Firmado.xpi) · Instalación permanente, sin modo depuración.
+
 [**YouTube+ 2.2.1 — ZIP multinavegador**](https://github.com/SlowBytes28/YouTube-Plus/releases/download/v2.2.1/YouTube-Plus-2.2.1-Multinavegador-TEST.zip)
 
 Versión de prueba. Opera: interfaz, persistencia de ajustes, logos, panel y barra compacta comprobados por el usuario. Firefox: funcionamiento general comprobado en versiones anteriores. Chrome, Brave y Edge: compatibilidad objetivo, aún no verificados individualmente. Las funciones del reproductor dependen de la interfaz y disponibilidad de YouTube.
+
+**Edición de tiendas:** Plus Lab for YouTube™ 2.3.0 usa identidad propia y se encuentra en revisión de Mozilla. La edición GitHub conserva los cinco presets de logo originales. El XPI 2.2.1 fue aprobado por Mozilla; falta comprobar su instalación física.
 
 ## Qué incluye
 
@@ -28,7 +32,7 @@ Versión de prueba. Opera: interfaz, persistencia de ajustes, logos, panel y bar
 
 | Navegador | Instrucciones |
 | --- | --- |
-| Firefox (128+) | Abrí `about:debugging#/runtime/this-firefox` → Cargar complemento temporario → seleccioná el ZIP. Para instalar permanentemente, se requiere una versión firmada por Mozilla. |
+| Firefox (128+) | Descargá el [XPI firmado](https://github.com/SlowBytes28/YouTube-Plus/releases/download/v2.2.1/YouTube-Plus-2.2.1-Firefox-Firmado.xpi) → `about:addons` → engranaje → Instalar complemento desde archivo → seleccioná el XPI. |
 | Chrome (111+) | Extraé el ZIP → `chrome://extensions` → Modo desarrollador → Cargar descomprimida → carpeta con `manifest.json`. |
 | Brave | Mismo procedimiento en `brave://extensions`. |
 | Opera / Opera GX | Mismo procedimiento en `opera://extensions`. |
