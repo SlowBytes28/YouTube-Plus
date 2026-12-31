@@ -6,7 +6,9 @@
 
 ## Descarga
 
-[**YouTube+ clásica 2.2.2 — Chromium / Opera (ZIP)**](https://github.com/SlowBytes28/YouTube-Plus/raw/refs/heads/main/releases/YouTube-Plus-2.2.2-Chromium-CANDIDATO.zip) · Región EE. UU. sin abrir el menú de perfil, cinco logos conservados.
+[Ver todas las versiones en GitHub Releases](https://github.com/SlowBytes28/YouTube-Plus/releases)
+
+[**YouTube+ clásica 2.2.2 — Chromium / Opera (ZIP)**](https://github.com/SlowBytes28/YouTube-Plus/releases/download/v2.2.2/YouTube-Plus-2.2.2-Chromium-CANDIDATO.zip) · Región EE. UU. sin abrir el menú de perfil, cinco logos conservados.
 
 [**Firefox 2.2.2 — ZIP candidato para firma**](https://github.com/SlowBytes28/YouTube-Plus/raw/refs/heads/main/releases/YouTube-Plus-2.2.2-Firefox-CANDIDATO.zip) · Temporal; todavía no es un XPI firmado.
 
