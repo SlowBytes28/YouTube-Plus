@@ -27,3 +27,7 @@ No se venden datos ni se emplean para publicidad o perfiles. No se habilitan fun
 Consultas y reportes: https://github.com/SlowBytes28/YouTube-Plus/issues. No incluyas credenciales, datos de cuenta o información de navegación privada en un reporte público.
 
 Esta política describe la versión 2.2.1 y deberá actualizarse si cambian las funciones o el tratamiento de datos.
+
+### Ubicación de contenido opcional
+
+Si la opción de región de Estados Unidos está activada, la extensión cambia únicamente el campo `gl` de la preferencia local `PREF` de YouTube. Conserva los demás campos y no accede ni transmite cookies de autenticación; no cambia el país de la cuenta, la IP ni el idioma.

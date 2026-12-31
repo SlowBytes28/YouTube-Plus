@@ -1,22 +1,66 @@
-// Aplica exclusivamente el selector de ubicación de contenido del menú nativo.
-// No modifica IP, país de cuenta, idioma, pagos ni cookies de autenticación.
+// Preferencia de ubicación del contenido, sin abrir ni tocar el menú de perfil.
+// Solo cambia gl en PREF de YouTube; no modifica autenticación, idioma, IP ni país de cuenta.
 (()=>{
- const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
- const US=/^(?:estados unidos(?: de america)?|united states(?: of america)?|u\.s\.|usa)$/i;
- const LOCATION=/^(?:ubicacion|location|localizacion)(?:\s*:|\s*$)/;
- const POP='ytd-popup-container tp-yt-iron-dropdown:not([aria-hidden="true"]),ytd-popup-container ytd-multi-page-menu-renderer,ytd-popup-container tp-yt-paper-dialog';
- const ITEMS='ytd-compact-link-renderer,ytd-menu-service-item-renderer,ytd-menu-navigation-item-renderer,tp-yt-paper-item,yt-list-item-view-model,[role="menuitem"],[role="option"]';
- let running=false,attempted=false,manual=false,last=0;
- function visible(e){if(!e?.isConnected||e.closest('[hidden],[aria-hidden="true"]'))return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'}
- function itemText(e){const t=e.querySelector('#label,.item-title,.yt-core-attributed-string,yt-formatted-string');return norm(t?.textContent||e.getAttribute('aria-label')||e.textContent);}
- function find(pred){for(const p of document.querySelectorAll(POP)){if(!visible(p))continue;for(const e of p.querySelectorAll(ITEMS)){if(visible(e)&&pred(itemText(e),e))return e}}return null}
- function click(e){const target=e.querySelector('a#endpoint,button,[role="menuitem"],tp-yt-paper-item')||e;target.click()}
- function status(t){document.documentElement.setAttribute('data-ytp-region-status',t)}
- const wait=ms=>new Promise(r=>setTimeout(r,ms));
- async function poll(fn){for(let i=0;i<14;i++){if(manual||!YTPlus.enabled('regionUS'))return null;const e=fn();if(e)return e;await wait(150)}return null}
- function interacted(e){if(e.isTrusted)manual=true}
- async function apply(){if(running||attempted||!YTPlus.enabled('regionUS')||document.hidden)return;if(Date.now()-last<2000)return;try{if(Date.now()-Number(sessionStorage.getItem('ytp-region-pick')||0)<20000){attempted=true;return}}catch{};last=Date.now();const avatar=document.querySelector('button#avatar-btn,#avatar-btn[role="button"],ytd-topbar-menu-button-renderer #avatar-btn');if(!visible(avatar))return;running=true;manual=false;attempted=true;document.addEventListener('pointerdown',interacted,true);document.addEventListener('keydown',interacted,true);let opened=false;
-  try{let loc=find(t=>LOCATION.test(t));if(!loc){if(avatar.getAttribute('aria-expanded')==='true'){status('menu-no-reconocido');return}avatar.click();opened=true;loc=await poll(()=>find(t=>LOCATION.test(t)));}if(!loc){status('sin-menu');return}const label=norm(loc.textContent||itemText(loc));if(/(?:estados unidos|united states)/.test(label)){status('estados-unidos');return}click(loc);const country=await poll(()=>find(t=>US.test(t)));if(!country){status('sin-opcion');return}if(manual)return;if(country.getAttribute('aria-selected')!=='true'&&country.getAttribute('aria-checked')!=='true'&&!country.hasAttribute('selected')&&!country.querySelector('[aria-selected="true"],[aria-checked="true"]')){try{sessionStorage.setItem('ytp-region-pick',String(Date.now()))}catch{}click(country);}status('solicitado-estados-unidos');opened=false;
-  }finally{document.removeEventListener('pointerdown',interacted,true);document.removeEventListener('keydown',interacted,true);if(opened&&!manual&&visible(avatar)&&avatar.getAttribute('aria-expanded')==='true')avatar.click();running=false;}}
- (window.YTPlus??={modulos:[]}).modulos.push({nombre:'region',aplicar(){if(!YTPlus.enabled('regionUS')){attempted=false;return}if(!attempted&&!running)setTimeout(apply,1000)}});
+ const SAFE_ORIGIN='https://www.youtube.com';
+ const GUARD='ytp-region-reload-v2';
+ let attempted=false;
+ function status(t){document.documentElement?.setAttribute('data-ytp-region-status',t)}
+ function pref(){
+   const values=document.cookie.split(/;\s*/).filter(s=>s.startsWith('PREF=')).map(s=>s.slice(5));
+   // Si hay cookies ambiguas, no pisamos una preferencia de otro alcance.
+   return values.length>1?null:(values[0]||'');
+ }
+ function withUS(value){
+   const fields=value?value.split('&'):[];
+   const locations=fields.filter(s=>s.startsWith('gl='));
+   if(locations.length===1&&locations[0]==='gl=US')return value;
+   return [...fields.filter(s=>!s.startsWith('gl=')),'gl=US'].join('&');
+ }
+ function pageRegion(){
+   // El sitio incluye GL (ubicación efectiva) dentro de su configuración inicial.
+   // No se ejecuta ni transmite contenido de los scripts: solo se extraen dos letras.
+   for(const script of document.querySelectorAll('script:not([src])')){
+     const s=script.textContent||'';
+     if(!s.includes('ytcfg.set('))continue;
+     const m=s.match(/"GL"\s*:\s*"([A-Z]{2})"/);
+     if(m)return m[1];
+   }
+   return '';
+ }
+ function refreshIfNeeded(effective){
+   if(!effective || effective==='US'||document.hidden)return;
+   const path=location.pathname;
+   if(!/^\/(?:$|@[^/]+(?:\/[^/]+)?$|channel\/[^/]+(?:\/[^/]+)?$|c\/[^/]+(?:\/[^/]+)?$|user\/[^/]+(?:\/[^/]+)?$|feed\/[^/]+$|results$)/.test(path))return;
+   // No reiniciar un vídeo, ni reemplazar la ubicación explícita de una URL.
+   if(document.querySelector('video')||new URL(location.href).searchParams.has('gl'))return;
+   if(('hasFocus' in document)&&!document.hasFocus())return;
+   try{
+     if(Date.now()-Number(sessionStorage.getItem(GUARD)||0)<60000)return;
+     sessionStorage.setItem(GUARD,String(Date.now()));
+   }catch{return;}
+   status('aplicada-recargando');
+   location.reload();
+ }
+ function aplicar(){
+   if(!YTPlus.enabled('regionUS')){attempted=false;status('desactivada');return}
+   if(attempted||location.origin!==SAFE_ORIGIN)return;
+   attempted=true;
+   try{
+     const before=pref();
+     if(before===null){status('pref-ambigua');return}
+     const after=withUS(before);
+     if(before!==after){
+       // Leer y modificar en la misma tarea; conservar los otros pares sin decodificar.
+       document.cookie='PREF='+after+'; Domain=.youtube.com; Path=/; Max-Age=15552000; Secure; SameSite=Lax';
+     }
+     const saved=pref();
+     if(saved===null||!saved.split('&').includes('gl=US')){status('preferencia-no-verificada');return}
+     const effective=pageRegion();
+     status(effective==='US'?'estados-unidos':'preferencia-guardada');
+     refreshIfNeeded(effective);
+   }catch{status('preferencia-no-disponible')}
+ }
+ // También se registra en document_idle en 2.3.x/2.2.x. Las nuevas preferencias
+ // se leen en el content script aislado, no en el contexto de la página.
+ (window.YTPlus??={modulos:[]}).modulos.push({nombre:'region',aplicar});
 })();

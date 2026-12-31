@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube+",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Personaliza YouTube: categorías de la barra lateral, apariencia y reproducción.",
   "content_scripts": [
     {
@@ -88,7 +88,8 @@
         "optional": [
           "browsingActivity"
         ]
-      }
+      },
+      "update_url": "https://raw.githubusercontent.com/SlowBytes28/YouTube-Plus/main/updates.json"
     }
   },
   "action": {
