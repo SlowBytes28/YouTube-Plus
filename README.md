@@ -50,6 +50,16 @@ Versión de prueba. Opera: interfaz, persistencia de ajustes, logos, panel y bar
 
 Después recargá YouTube. Para actualizar y conservar ajustes en Chromium, extraé la versión nueva sobre la misma carpeta y pulsá Recargar en la extensión. No instales dos versiones a la vez.
 
+### Tutoriales ilustrados
+
+**Chromium / Opera · 2.2.2:**
+
+![Guía ilustrada: YouTube+ clásica 2.2.2 para Chromium; extraer ZIP, cargar carpeta desde el modo desarrollador y recargar para actualizar.](assets/youtube-plus-chromium-instalacion.gif)
+
+**Firefox · 2.2.1 firmado:**
+
+![Guía ilustrada: instalar XPI firmado 2.2.1 desde about:addons; 2.2.2 aún candidato temporal.](assets/youtube-plus-firefox-instalacion.gif)
+
 ## Código y privacidad
 
 La carpeta [extension/](extension/) es el código que contiene el ZIP. No requiere compilación. SponsorBlock consulta su API mediante un prefijo de cuatro caracteres del hash SHA-256 del identificador del vídeo, y comprueba la coincidencia localmente. La consulta requiere autorización en el navegador; el servidor recibe IP y prefijo. No se envían datos de cuenta ni el identificador completo.
