@@ -20,7 +20,7 @@ Se prepara el canal de actualizaciones firmado de GitHub; los usuarios de 2.2.1 
 
 Versión de prueba. Opera: interfaz, persistencia de ajustes, logos, panel y barra compacta comprobados por el usuario. Firefox: funcionamiento general comprobado en versiones anteriores. Chrome, Brave y Edge: compatibilidad objetivo, aún no verificados individualmente. Las funciones del reproductor dependen de la interfaz y disponibilidad de YouTube.
 
-**Edición principal de tiendas:** [Plus Lab for YouTube™ 2.3.1](https://github.com/SlowBytes28/Plus-Lab) usa identidad propia, tiene su propio repositorio y está en revisión de Mozilla. [Ver Plus Lab y descargar el candidato](https://github.com/SlowBytes28/Plus-Lab). La edición GitHub conserva los cinco presets de logo originales. El XPI 2.2.1 fue aprobado por Mozilla; falta comprobar su instalación física.
+**Edición principal de tiendas:** [Plus Lab for YouTube™ 2.3.1](https://github.com/SlowBytes28/Plus-Lab) usa identidad propia, tiene su propio repositorio; la candidata 2.3.1 está preparada para actualizar las tiendas. [Ver Plus Lab y descargar el candidato](https://github.com/SlowBytes28/Plus-Lab). La edición GitHub conserva los cinco presets de logo originales. El XPI 2.2.1 fue aprobado por Mozilla; falta comprobar su instalación física.
 
 ## Qué incluye
 
